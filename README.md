@@ -18,7 +18,7 @@ built for test-automation practice, with its REST API at
 | **Test data** | `@faker-js/faker` factory generates unique users; overrides make negative cases easy |
 | **Fixtures** | Custom Playwright fixtures inject page objects, API clients, tokens and freshly registered users |
 | **Reporting** | HTML report, JUnit XML (for CI dashboards), trace + video + screenshot on failure |
-| **CI/CD** | GitHub Actions: typecheck → API tests → sharded UI/E2E tests, with reports uploaded as artifacts |
+| **CI/CD** | GitHub Actions: typecheck → API tests → sharded UI/E2E tests, with reports uploaded as artifacts (see note below) |
 
 ## Structure
 
@@ -61,6 +61,15 @@ cp .env.example .env          # optional, defaults work out of the box
 | `npm run report` | Open the last HTML report |
 | `npm run codegen` | Record locators/actions against the app |
 | `npm run typecheck` | TypeScript compile check |
+
+## Note on CI and the public demo site
+
+The full suite passes when run from a normal machine. In GitHub Actions, the demo site's bot protection
+sometimes shows a "Performing security verification" page to headless browsers on GitHub's data-center
+IPs, so some UI tests can't reach the app there. CI therefore treats the **API tests as the required
+check** and runs the UI/E2E job as non-blocking, still uploading its reports. For an application you
+control, such as a staging environment or the app started in a container inside the job, remove
+`continue-on-error` and the browser tests become a required check too.
 
 ## Design decisions
 

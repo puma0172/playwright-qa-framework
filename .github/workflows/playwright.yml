@@ -33,6 +33,12 @@ jobs:
     name: UI + E2E tests (shard ${{ matrix.shard }}/2)
     needs: api # fail fast: don't spin up browsers if the API is broken
     runs-on: ubuntu-latest
+    # The public demo site sits behind bot protection that sometimes serves a
+    # "security verification" page to browsers on GitHub's data-center IPs.
+    # Those results reflect the hosting, not the app, so this job reports but
+    # doesn't block. Against an app you control (staging, or a container started
+    # in this job), remove this line.
+    continue-on-error: true
     timeout-minutes: 20
     strategy:
       fail-fast: false
